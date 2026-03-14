@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Seat Allocation System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Icons (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    
+    <div class="app-container">
+        <!-- Dynamic Animated Background -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+
+        <header class="glass-panel main-header">
+            <div class="logo">
+                <i class="ph-duotone ph-student"></i>
+                <h1>ExamAlloc</h1>
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark/Light Mode">
+                    <i class="ph ph-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="dashboard layout-grid">
+            
+            <!-- Left Panel: Search & Info -->
+            <section class="left-panel">
+                <div class="glass-panel search-card">
+                    <h2>Find Your Seat</h2>
+                    <p class="subtitle">Enter your details to locate your assigned examination desk.</p>
+                    
+                    <div class="search-box">
+                        <i class="ph ph-magnifying-glass search-icon"></i>
+                        <input type="text" id="search-input" placeholder="Search by Roll No. or Name..." autocomplete="off">
+                        <button id="clear-search" class="icon-btn hidden"><i class="ph ph-x"></i></button>
+                    </div>
+                </div>
+
+                <div class="glass-panel info-card" id="student-info-card">
+                    <div class="empty-state" id="empty-state">
+                        <i class="ph-duotone ph-identification-card"></i>
+                        <p>Select a seat or search for a student to view details.</p>
+                    </div>
+
+                    <div class="student-details hidden" id="student-details">
+                        <div class="student-avatar">
+                            <i class="ph-duotone ph-user"></i>
+                        </div>
+                        <h3 id="detail-name">Student Name</h3>
+                        <div class="badge-row">
+                            <span class="badge" id="detail-roll">Roll: --</span>
+                            <span class="badge highlight" id="detail-seat">Seat: --</span>
+                        </div>
+                        
+                        <div class="info-list">
+                            <div class="info-item">
+                                <i class="ph ph-books"></i>
+                                <div>
+                                    <span class="label">Course</span>
+                                    <span class="value" id="detail-course">--</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="ph ph-buildings"></i>
+                                <div>
+                                    <span class="label">Room</span>
+                                    <span class="value" id="detail-room">--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Seat Map -->
+            <section class="right-panel glass-panel map-container">
+                <div class="map-header">
+                    <h2>Examination Hall Map</h2>
+                    <div class="legend">
+                        <span class="legend-item"><span class="swatch available"></span> Empty</span>
+                        <span class="legend-item"><span class="swatch occupied"></span> Assigned</span>
+                        <span class="legend-item"><span class="swatch selected"></span> Selected</span>
+                    </div>
+                </div>
+                
+                <div class="board-indicator">
+                    <p>FRONT BOARD</p>
+                </div>
+
+                <div class="seating-grid" id="seating-grid">
+                    <!-- Seats will be injected here by JS -->
+                </div>
+                
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+</html>
